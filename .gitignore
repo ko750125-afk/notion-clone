@@ -1,0 +1,33 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+next.user-config.*
+
+# Environment variables
+.env
+.env*.local
+
+# Cursor IDE (로컬 디버그 로그 등 민감·불필요 파일)
+.cursor/
+
+# TypeScript incremental 캐시
+*.tsbuildinfo
+
+# SQLite
+*.db
+*.db-journal
+prisma/*.db
+prisma/*.db-journal
+
+# Prisma generated client (recreated by `prisma generate` / postinstall)
+lib/generated/
+
+# Common ignores
+node_modules
+.next/
+.DS_Store
+/lib/generated/prisma
