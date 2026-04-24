@@ -19,14 +19,14 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(() => {
     if (authError === "auth") return "로그인에 실패했습니다. 다시 시도해 주세요."
     if (authError === "config")
-      return "Supabase 설정이 없습니다. 프로젝트 루트 .env에 NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 를 추가한 뒤 개발 서버를 다시 시작하세요."
+      return "Supabase 설정이 없습니다. 로컬은 프로젝트 루트 .env에, Vercel 배포는 대시보드 Settings → Environment Variables에 NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 를 넣은 뒤 다시 시도하세요."
     return null
   })
 
   const configMessage =
     error ??
     (missingPublicEnv
-      ? "Supabase 설정이 없습니다. .env에 NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 를 추가한 뒤 개발 서버를 다시 시작하세요."
+      ? "Supabase 설정이 없습니다. .env 또는 Vercel 환경 변수에 NEXT_PUBLIC_SUPABASE_URL 과 NEXT_PUBLIC_SUPABASE_ANON_KEY 를 설정하세요."
       : null)
   const [pending, setPending] = useState(false)
 
